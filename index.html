@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sorry Revati ❤️</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(to right,#ff758c,#ff7eb3);
+    color:white;
+    overflow-x:hidden;   /* only hide sideways scroll */
+}
+
+/* Intro Story */
+.story{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:30px;
+    animation: fadeOut 3s forwards;
+    pointer-events:none;
+}
+
+@keyframes fadeOut{
+    0%{opacity:1;}
+    90%{opacity:1;}
+    100%{opacity:0;visibility:hidden;}
+}
+
+.container{
+    margin-top:40px;
+    padding:10px;
+}
+
+.gallery img{
+    width:30%;
+    max-width:200px;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+    margin:8px;
+    box-shadow:0 0 15px rgba(0,0,0,0.4);
+}
+
+/* Buttons */
+button{
+    padding:15px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:15px;
+}
+
+#yes{
+    background:#28a745;
+    color:white;
+}
+
+#no{
+    background:#dc3545;
+    color:white;
+    position:absolute;
+}
+
+/* Hearts animation */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-100vh);}
+}
+
+/* Mobile */
+@media(max-width:600px){
+    h1{font-size:28px;}
+    .gallery img{
+        width:80%;
+        height:200px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Intro -->
+<div class="story">
+Tejas ❤️ Revati
+</div>
+
+<div class="container">
+
+<h1>Revati, I'm Really Sorry 😔❤️</h1>
+
+<p>
+Dear Revati,<br><br>
+I know I made a mistake...<br>
+But you mean everything to me 💖<br>
+Your smile is my happiness 😊<br>
+Please forgive me...<br><br>
+— Yours Tejas ❤️
+</p>
+
+<!-- 🎵 MUSIC BUTTON -->
+<button onclick="playMusic()" id="playBtn">Tap to Play Music 🎵</button>
+
+<audio id="bgMusic" loop>
+  <source src="song.mp3.mpeg" type="audio/mpeg">
+</audio>
+
+<h2>Our Memories 📸</h2>
+
+<div class="gallery">
+    <img src="revati1.jpg.JPG.jpeg">
+    <img src="revati2.jpg.JPG.jpeg">
+    <img src="revati3.jpg.jpg.jpeg">
+</div>
+
+<h2>Will you forgive me? 🥺</h2>
+
+<button id="yes" onclick="accepted()">Yes Tejas ❤️</button>
+<button id="no" onmouseover="moveButton()">No 😜</button>
+
+</div>
+
+<script>
+function playMusic(){
+    var music = document.getElementById("bgMusic");
+    music.play();
+    document.getElementById("playBtn").innerHTML = "Playing ❤️";
+}
+
+function moveButton(){
+    var button = document.getElementById("no");
+    var x = Math.random() * (window.innerWidth - 100);
+    var y = Math.random() * (window.innerHeight - 50);
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+function accepted(){
+    document.body.innerHTML = `
+    <h1 style="margin-top:120px;">Yayyy Revati Forgave Me 😍🎉</h1>
+    <h2>I Love You Revati ❤️</h2>
+    <h2>Forever Yours — Tejas</h2>
+    `;
+}
+
+/* Floating hearts */
+setInterval(function(){
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(function(){
+        heart.remove();
+    },5000);
+},300);
+</script>
+
+</body>
+</html>
